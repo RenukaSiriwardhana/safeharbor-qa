@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Ask Harbor - SafeHarbor Insurance{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>🤖 Ask Harbor — AI Assistant</h2>
+    <p style="color: #475569; margin-bottom: 1.5rem;">
+        Ask any insurance-related question. Our AI assistant will answer from our FAQ document.
+    </p>
+    <form method="POST">
+        <label>Your Question</label>
+        <textarea name="question" rows="2" placeholder="e.g. Is dental covered?" required>{{ question or '' }}</textarea>
+        <button type="submit" class="btn">Ask Harbor</button>
+    </form>
+
+    {% if answer %}
+    <div class="alert alert-info" style="margin-top: 1.5rem;">
+        <strong>🤖 Ask Harbor says:</strong><br>
+        {{ answer }}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -191,11 +191,13 @@
                 <a href="/dashboard">Dashboard</a>
                 <a href="/quote">Get Quote</a>
                 <a href="/claim">File Claim</a>
+                <a href="/ask-harbor">🤖 Ask Harbor</a>
                 {% if session.role == 'admin' %}<a href="/admin/claims">Admin</a>{% endif %}
                 <a href="/logout">Logout ({{ session.username }})</a>
             {% else %}
                 <a href="/">Home</a>
                 <a href="/quote">Get Quote</a>
+                <a href="/ask-harbor">🤖 Ask Harbor</a>
                 <a href="/login">Login</a>
             {% endif %}
         </div>

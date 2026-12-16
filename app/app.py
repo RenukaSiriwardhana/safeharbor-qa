@@ -91,8 +91,6 @@ BASE_RATE = 100.0
 
 def get_age_factor(age):
     # BUG #1 (intentional): age 31 boundary — should be 1.3 for 31-50 band
-    # This uses wrong boundary: age <= 30 -> band 1, else if <= 50 -> band 2
-    # But at age 31, it incorrectly stays in band 1 because of the check below
     if age <= 31:
         return 1.0
     elif age <= 50:
@@ -249,7 +247,6 @@ def claim():
         file = request.files.get('file')
 
         # BUG #4 (intentional): amount validation missing negative check
-        # Should reject amount <= 0
         if amount == 0:
             flash('Amount must be positive', 'error')
             return render_template('claim.html')
@@ -274,7 +271,6 @@ def claim():
             return render_template('claim.html')
 
         # BUG #5 (intentional): policy ownership not checked
-        # Any user can submit claim against any policy
         conn = get_db()
         policy = conn.execute("SELECT * FROM policies WHERE id = ?", (policy_id,)).fetchone()
         if not policy:
@@ -351,6 +347,18 @@ def admin_claim_action(claim_id, action):
     log_audit(session['user_id'], f'CLAIM_{action.upper()}', 'claim', claim_id)
     flash(f'Claim {new_status}', 'success')
     return redirect(url_for('admin_claims'))
+
+# ==================== AI ASSISTANT ====================
+@app.route('/ask-harbor', methods=['GET', 'POST'])
+def ask_harbor_page():
+    answer = None
+    question = None
+    if request.method == 'POST':
+        question = request.form.get('question', '').strip()
+        if question:
+            from harbor_ai import ask_harbor
+            answer = ask_harbor(question)
+    return render_template('ask_harbor.html', answer=answer, question=question)
 
 # ==================== REST API ====================
 @app.route('/api/quote', methods=['POST'])
