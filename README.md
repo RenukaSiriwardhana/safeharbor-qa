@@ -73,32 +73,68 @@ All bug reports are in [`docs/bug-reports/`](docs/bug-reports/).
 
 ## 📁 Project Structure
 safeharbor-qa/
-├── app/ # Application under test (Flask + SQLite)
-│ ├── app.py # Main Flask app (with 8 intentional bugs)
-│ ├── harbor_ai.py # Ask Harbor AI assistant
-│ └── templates/ # HTML templates
+├── app/
+│   ├── app.py
+│   ├── harbor_ai.py
+│   ├── requirements.txt
+│   ├── safeharbor.db
+│   ├── uploads/
+│   └── templates/
+│       ├── base.html
+│       ├── index.html
+│       ├── login.html
+│       ├── dashboard.html
+│       ├── quote.html
+│       ├── claim.html
+│       ├── claim_status.html
+│       ├── admin_claims.html
+│       └── ask_harbor.html
 ├── docs/
-│ ├── requirements-review.md
-│ ├── test-plan.md
-│ ├── uat-checklist.md
-│ ├── release-report.md
-│ ├── bug-reports/ # BUG-001.md to BUG-016.md
-│ └── Test_cases/ # QA_Test_Cases_Report.xlsx
+│   ├── requirements-review.md
+│   ├── test-plan.md
+│   ├── uat-checklist.md
+│   ├── release-report.md
+│   ├── bug-reports/
+│   │   ├── BUG-001.md
+│   │   ├── BUG-002.md
+│   │   ├── BUG-003.md
+│   │   ├── BUG-004.md
+│   │   ├── BUG-005.md
+│   │   ├── BUG-006.md
+│   │   ├── BUG-007.md
+│   │   ├── BUG-008.md
+│   │   ├── BUG-009.md
+│   │   ├── BUG-010.md
+│   │   ├── BUG-011.md
+│   │   ├── BUG-012.md
+│   │   ├── BUG-013.md
+│   │   ├── BUG-014.md
+│   │   ├── BUG-015.md
+│   │   └── BUG-016.md
+│   └── Test_cases/
+│       └── QA_Test_Cases_Report.xlsx
 ├── tests/
-│ ├── ui/ # Playwright + Selenium UI tests
-│ ├── api/ # Python API tests
-│ ├── db/ # SQLite database tests
-│ └── ai/ # AI/LLM test suite
+│   ├── ui/
+│   │   ├── test_login.py
+│   │   ├── test_quote.py
+│   │   ├── test_claim.py
+│   │   └── test_selenium_login.py
+│   ├── api/
+│   │   └── test_api_quotes.py
+│   ├── db/
+│   │   └── test_database.py
+│   └── ai/
+│       └── test_ai_assistant.py
 ├── pages/
-│ └── login_page.py # Page Object Model
+│   └── login_page.py
 ├── performance/
-│ └── load_test.js # k6 load test
-├── .github/workflows/
-│ └── tests.yml # GitHub Actions CI/CD
+│   └── load_test.js
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── .gitignore
+├── test.pdf
 └── README.md
-
-
----
 
 ## 🚀 How to Run
 
