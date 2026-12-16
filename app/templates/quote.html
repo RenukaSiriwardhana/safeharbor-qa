@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Get Quote - SafeHarbor Insurance{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>💰 Get a Quote</h2>
+    <p style="color: #475569; margin-bottom: 1rem;">Enter your age and choose coverage to see your premium.</p>
+    <form method="POST">
+        <label>Age (18-70)</label>
+        <input name="age" type="number" min="1" max="120" placeholder="e.g. 30" required>
+        <label>Coverage Amount</label>
+        <select name="coverage" required>
+            <option value="10000">$10,000</option>
+            <option value="50000">$50,000</option>
+            <option value="100000">$100,000</option>
+        </select>
+        <button type="submit" class="btn">Calculate Premium</button>
+    </form>
+
+    {% if premium %}
+    <div class="premium-box">
+        <div class="label">Your Annual Premium</div>
+        <div class="amount">${{ premium }}</div>
+        <div class="label">Age {{ age }} • Coverage ${{ "{:,}".format(coverage) }}</div>
+        <form method="POST" action="/buy" style="margin-top: 1rem;">
+            <input type="hidden" name="age" value="{{ age }}">
+            <input type="hidden" name="coverage" value="{{ coverage }}">
+            <button type="submit" class="btn btn-success">Buy This Policy</button>
+        </form>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}File Claim - SafeHarbor Insurance{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>📄 File a Claim</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Policy</label>
+        <select name="policy_id" required>
+            {% for p in policies %}
+            <option value="{{ p.id }}">{{ p.policy_number }} — Coverage ${{ "{:,}".format(p.coverage) }}</option>
+            {% endfor %}
+        </select>
+        <label>Incident Date</label>
+        <input name="incident_date" type="date" required>
+        <label>Claim Amount ($)</label>
+        <input name="amount" type="number" step="0.01" placeholder="e.g. 1500.00" required>
+        <label>Description</label>
+        <textarea name="description" rows="3" placeholder="Describe the incident..."></textarea>
+        <label>Supporting Document (PDF, max 2MB)</label>
+        <input name="file" type="file" accept=".pdf" required>
+        <button type="submit" class="btn">Submit Claim</button>
+    </form>
+</div>
+{% endblock %}

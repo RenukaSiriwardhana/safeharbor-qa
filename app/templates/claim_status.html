@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Claim #{{ claim.id }} - SafeHarbor Insurance{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Claim #{{ claim.id }}</h2>
+    <table>
+        <tr><th>Policy ID</th><td>{{ claim.policy_id }}</td></tr>
+        <tr><th>Amount</th><td>${{ claim.amount }}</td></tr>
+        <tr><th>Status</th><td><span class="badge badge-{{ claim.status }}">{{ claim.status }}</span></td></tr>
+        <tr><th>Incident Date</th><td>{{ claim.incident_date }}</td></tr>
+        <tr><th>Description</th><td>{{ claim.description or '—' }}</td></tr>
+        <tr><th>Submitted</th><td>{{ claim.created_at }}</td></tr>
+    </table>
+    <a href="/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+</div>
+{% endblock %}

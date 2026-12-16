@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Login - SafeHarbor Insurance{% endblock %}
+{% block content %}
+<div class="card auth-card">
+    <h2>Login</h2>
+    <form method="POST">
+        <label>Username</label>
+        <input name="username" placeholder="Enter username" required autofocus>
+        <label>Password</label>
+        <input name="password" type="password" placeholder="Enter password" required>
+        <button type="submit" class="btn" style="width: 100%;">Login</button>
+    </form>
+    <div class="alert alert-info" style="margin-top: 1.5rem; font-size: 0.8rem;">
+        <strong>Test accounts:</strong><br>
+        Admin: <code>admin</code> / <code>admin123</code><br>
+        Customer 1: <code>customer1</code> / <code>pass123</code><br>
+        Customer 2: <code>customer2</code> / <code>pass123</code>
+    </div>
+</div>
+{% endblock %}

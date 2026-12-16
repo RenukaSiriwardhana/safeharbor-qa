@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Home - SafeHarbor Insurance{% endblock %}
+{% block content %}
+<div class="card" style="text-align: center; padding: 3rem 2rem;">
+    <h1 style="font-size: 2.2rem;">🛡️ SafeHarbor Insurance</h1>
+    <p style="color: #475569; font-size: 1.1rem; margin: 1rem 0 2rem;">
+        Travel & Health Insurance — Quick quotes, easy claims, trusted protection.
+    </p>
+    <a href="/quote" class="btn">Get a Free Quote</a>
+    <a href="/login" class="btn btn-secondary">Login</a>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="value">18-70</div>
+        <div class="label">Age Range</div>
+    </div>
+    <div class="stat-card">
+        <div class="value">$100K</div>
+        <div class="label">Max Coverage</div>
+    </div>
+    <div class="stat-card">
+        <div class="value">24/7</div>
+        <div class="label">AI Assistant</div>
+    </div>
+</div>
+{% endblock %}

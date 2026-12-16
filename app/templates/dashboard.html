@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - SafeHarbor Insurance{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Welcome, {{ session.username }} 👋</h2>
+    <div class="stat-grid">
+        <div class="stat-card">
+            <div class="value">{{ policies|length }}</div>
+            <div class="label">Active Policies</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">{{ claims|length }}</div>
+            <div class="label">Total Claims</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📋 Your Policies</h3>
+    {% if policies %}
+    <table>
+        <thead>
+            <tr><th>Policy #</th><th>Age</th><th>Coverage</th><th>Premium</th><th>Period</th></tr>
+        </thead>
+        <tbody>
+            {% for p in policies %}
+            <tr>
+                <td><strong>{{ p.policy_number }}</strong></td>
+                <td>{{ p.age }}</td>
+                <td>${{ "{:,}".format(p.coverage) }}</td>
+                <td>${{ p.premium }}</td>
+                <td>{{ p.start_date }} → {{ p.end_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">No policies yet. <a href="/quote" style="color: #2563eb;">Get a quote</a> to buy one.</div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>📄 Your Claims</h3>
+    {% if claims %}
+    <table>
+        <thead>
+            <tr><th>Claim #</th><th>Policy</th><th>Amount</th><th>Incident Date</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for c in claims %}
+            <tr>
+                <td><strong>#{{ c.id }}</strong></td>
+                <td>Policy {{ c.policy_id }}</td>
+                <td>${{ c.amount }}</td>
+                <td>{{ c.incident_date }}</td>
+                <td><span class="badge badge-{{ c.status }}">{{ c.status }}</span></td>
+                <td><a href="/claim/{{ c.id }}" class="btn btn-sm btn-secondary">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">No claims yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

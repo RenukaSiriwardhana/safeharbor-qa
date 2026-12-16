@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Admin Claims - SafeHarbor Insurance{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>🔍 Admin — All Claims</h2>
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Policy</th><th>Amount</th><th>Incident</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for c in claims %}
+            <tr>
+                <td><strong>#{{ c.id }}</strong></td>
+                <td>{{ c.policy_id }}</td>
+                <td>${{ c.amount }}</td>
+                <td>{{ c.incident_date }}</td>
+                <td><span class="badge badge-{{ c.status }}">{{ c.status }}</span></td>
+                <td>
+                    <form method="POST" action="/admin/claim/{{ c.id }}/approve" style="display:inline">
+                        <button class="btn btn-sm btn-success">Approve</button>
+                    </form>
+                    <form method="POST" action="/admin/claim/{{ c.id }}/reject" style="display:inline">
+                        <button class="btn btn-sm btn-danger">Reject</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
